@@ -1,0 +1,20 @@
+{
+  "name": "api-testing-demo",
+  "version": "1.0.0",
+  "description": "Demo REST API for testing portfolio",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": ["api", "rest", "testing", "demo"],
+  "author": "Ana Flavia Roca Rojas",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "uuid": "^9.0.1",
+    "cors": "^2.8.5"
+  }
+}
