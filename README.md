@@ -1,8 +1,13 @@
 # API Testing Portfolio
 
-Enterprise-grade API testing portfolio demonstrating multi-framework expertise with **Karate**, **REST Assured**, and **Pact contract testing**.
+API test suites for a small demo REST API (Node.js/Express: auth, users, products, orders), written with **Karate**, **REST Assured** and **Pact** to show the same domain covered from three angles: BDD scenarios, Java tests and consumer-driven contracts.
 
-[![API Tests](https://github.com/YOUR_USERNAME/api-testing-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR_USERNAME/api-testing-portfolio/actions/workflows/tests.yml)
+| Suite | Tests |
+|-------|-------|
+| Karate (`tests/karate/*.feature`) | 49 scenarios (auth 9, users 11, products 14, orders 15) |
+| REST Assured (`tests/rest-assured`) | 35 JUnit 5 tests (auth 8, users 12, orders 15) |
+| Pact consumer (`tests/pact/consumer`) | 7 interactions (auth 3, products 4) |
+| Pact provider (`tests/pact/provider`) | Replays the 7 interactions against the running API |
 
 ## What This Portfolio Demonstrates
 
@@ -11,7 +16,7 @@ Enterprise-grade API testing portfolio demonstrating multi-framework expertise w
 | **API Testing Frameworks** | Karate DSL, REST Assured with Allure |
 | **Contract Testing** | Pact (Consumer-Driven Contracts) |
 | **Test Design Patterns** | Data-driven, BDD-style, modular architecture |
-| **CI/CD Integration** | GitHub Actions with parallel test execution |
+| **CI/CD** | GitHub Actions workflow with one job per suite (example config) |
 | **Reporting** | Allure reports, Karate HTML reports |
 | **Containerization** | Docker + Docker Compose |
 
@@ -146,9 +151,8 @@ Consumer-driven contracts ensure API compatibility:
 
 ```
 FrontendApp → ApiProvider
-├── Auth contracts (login success/failure, registration)
-├── Products contracts (list, get by ID, filters)
-└── Orders contracts (create, status updates)
+├── Auth contracts (login success, login failure, registration)
+└── Products contracts (list, get by ID, not found, filter by category)
 ```
 
 ## Test Reports
@@ -162,15 +166,11 @@ cd tests/rest-assured
 mvn allure:serve
 ```
 
-Features:
-- Test execution timeline
-- Step-by-step request/response details
-- Failure screenshots and logs
-- Historical trends
+Each test attaches its HTTP request and response; results are grouped by epic / feature / story with severity labels.
 
 ## CI/CD Pipeline
 
-The GitHub Actions workflow runs:
+`.github/workflows/tests.yml` defines one job per suite (example configuration):
 
 1. **Karate Tests** - BDD-style API tests
 2. **REST Assured Tests** - Java-based tests with Allure
@@ -178,23 +178,18 @@ The GitHub Actions workflow runs:
 4. **Pact Provider Tests** - Verify API against contracts
 5. **Docker Build** - Validate containerization
 
-All jobs run in parallel where possible for faster feedback.
-
 ## Key Testing Patterns Demonstrated
 
-### 1. Data-Driven Testing (Karate)
+### 1. BDD Scenarios with Schema Matching (Karate)
 ```gherkin
-Scenario Outline: Login with different user types
+@smoke @auth
+Scenario: Successful login with admin credentials
   Given path '/auth/login'
-  And request { email: '<email>', password: '<password>' }
+  And request { email: '#(adminEmail)', password: '#(adminPassword)' }
   When method POST
   Then status 200
-  And match response.user.role == '<role>'
-
-  Examples:
-    | email           | password  | role  |
-    | admin@test.com  | admin123  | admin |
-    | user@test.com   | user123   | user  |
+  And match response.token == '#string'
+  And match response.user.role == 'admin'
 ```
 
 ### 2. Fluent Assertions (REST Assured)
@@ -237,11 +232,11 @@ public V4Pact loginSuccessPact(PactDslWithProvider builder) {
 - **Docker** - Containerization
 - **GitHub Actions** - CI/CD
 
-## Author
-
-**Ana Flavia Roca Rojas**
-- LinkedIn: [ana-flavia-roca-rojas](https://linkedin.com/in/ana-flavia-roca-rojas/)
-
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE).
+
+---
+
+**Ana Flavia Roca Rojas** — SDET · AI & Data Quality
+[github.com/anafrr-06](https://github.com/anafrr-06)
